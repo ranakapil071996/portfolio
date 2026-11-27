@@ -34,6 +34,17 @@ python3 -m http.server 8080
 
 > Use a local server (not `file://`) so modules/CDN and PDF download behave correctly.
 
+## Analytics & Search Console
+
+Google Analytics 4 is installed on every HTML entry point with Measurement ID `G-WRFZ938B98`.
+
+After deployment:
+
+1. Open GA4 → **Reports → Realtime** and confirm your visit appears.
+2. In Search Console, add `https://www.kapilrana.in/` as a property.
+3. Because verification is already configured through Cloudflare, no HTML verification tag is required.
+4. Submit `https://www.kapilrana.in/sitemap.xml`.
+
 ## Host online (free)
 
 ### GitHub Pages
@@ -89,39 +100,45 @@ HTML · CSS · Vanilla JS · Three.js r128 · particles.js 2.0
 | Localized structured data | JSON-LD Person / WebSite / ProfilePage updated by `js/i18n.js` |
 
 Examples:
-- `https://ranakapil071996.github.io/portfolio/de/`
-- `https://ranakapil071996.github.io/portfolio/ar/` (RTL)
-- Company pages: `/wolt/?lang=de` (shared resume component + locale)
+- `https://www.kapilrana.in/de/`
+- `https://www.kapilrana.in/ar/` (RTL)
+- Company pages: `/company/?company=wolt&lang=de` (shared resume component + locale)
 
-## Company-themed resume routes
+## Company-themed resume themes
 
-Share a branded resume URL per company. Same content, company brand theme (colors + logo).
+Share a branded resume URL per company. All themes live in `js/companies-data.json`; adding a company requires only adding another object to that JSON array.
 
 | Route | Company |
 |-------|---------|
 | `/for/` | Hub — all company links |
-| `/wolt/` | Wolt |
-| `/bolt/` | Bolt |
-| `/zalando/` | Zalando |
-| `/delivery-hero/` | Delivery Hero |
-| `/aviv/` | Aviv Group |
-| `/flink/` | Flink |
-| `/home24/` | Home24 |
-| `/otto/` | OTTO |
-| `/xxxlutz/` | XXXLutz |
-| `/amazon/` | Amazon |
-| `/langdock/` | Langdock |
-| `/hometogo/` | HomeToGo |
-| `/trade-republic/` | Trade Republic |
-| `/contentful/` | Contentful |
-| `/revolut/` | Revolut |
-| `/taxfix/` | Taxfix |
-| `/wise/` | Wise |
-| `/n8n/` | n8n |
+| `/company/?company=wolt` | Wolt |
+| `/company/?company=bolt` | Bolt |
+| `/company/?company=zalando` | Zalando |
 
-Example: `https://your-domain.com/revolut/`
+Theme entries contain colors, layout, effects, copy, and font definitions. Fonts support Google Fonts:
 
-Theme data: `js/companies-data.js` · Resume content: `js/resume-content.js`
+```json
+"fonts": {
+  "body": { "type": "google", "family": "Inter", "weights": [400, 600, 700], "display": "swap" },
+  "heading": { "type": "google", "family": "Inter", "weights": [400, 600, 700, 800], "display": "swap" }
+}
+```
+
+Or local font files:
+
+```json
+"fonts": {
+  "body": {
+    "type": "local",
+    "family": "Acme Sans",
+    "src": [{ "url": "assets/fonts/acme-sans.woff2", "format": "woff2" }],
+    "weight": "400 800",
+    "display": "swap"
+  }
+}
+```
+
+Theme data: `js/companies-data.json` · Resume content: `js/resume-content.js`
 
 ## Performance, SEO & Accessibility
 
@@ -138,7 +155,7 @@ Theme data: `js/companies-data.js` · Resume content: `js/resume-content.js`
 - Favicons + Apple touch icon from `profile.jpeg` (`icons/`, `favicon.ico`)
 - `site.webmanifest` + `browserconfig.xml` for install / tiles
 - JSON-LD `Person` + `WebSite` + `ProfilePage` (profile + OG image)
-- `robots.txt` + `sitemap.xml` (update host `kapilrana.dev` when deploying)
+- `robots.txt` + `sitemap.xml` use `https://www.kapilrana.in/`
 - After deploy, validate with [opengraph.xyz](https://www.opengraph.xyz/) or LinkedIn Post Inspector
 
 **Note:** WhatsApp / LinkedIn / Slack only fetch previews from a **public HTTPS** URL. Localhost will not show rich cards.

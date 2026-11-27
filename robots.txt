@@ -1,6 +1,6 @@
-# https://kapilrana.dev/robots.txt
+# https://www.kapilrana.in/robots.txt
 User-agent: *
 Allow: /
 
 # Sitemap (update host when deploying)
-Sitemap: https://kapilrana.dev/sitemap.xml
+Sitemap: https://www.kapilrana.in/sitemap.xml

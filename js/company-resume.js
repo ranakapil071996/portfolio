@@ -81,7 +81,25 @@
     return contrastRatio(ink, bgRgb) >= 4.5 ? inkHex : "#3f3f46";
   }
 
-  function applyReadableTokens(target, c) {
+  function themePreference() {
+    try {
+      return localStorage.getItem("theme") === "light" ? "light" : "dark";
+    } catch (e) {
+      return "dark";
+    }
+  }
+
+  function mixHex(a, b, amount) {
+    var first = parseRgb(a) || { r: 15, g: 23, b: 42 };
+    var second = parseRgb(b) || { r: 255, g: 255, b: 255 };
+    return rgbToHex({
+      r: first.r + (second.r - first.r) * amount,
+      g: first.g + (second.g - first.g) * amount,
+      b: first.b + (second.b - first.b) * amount,
+    });
+  }
+
+  function applyReadableTokens(target, c, darkPage) {
     var cs = getComputedStyle(document.body);
     var surface =
       parseRgb(cs.getPropertyValue("--c-surface")) ||
@@ -98,7 +116,6 @@
     var ink = contrastRatio(inkWanted, surface) >= 4.5 ? rgbToHex(inkWanted) : readableOn(surface);
     var muted = contrastRatio(mutedWanted, surface) >= 3.5 ? rgbToHex(mutedWanted) : mutedOn(surface, ink);
     var darkSurface = relLuma(surface) < 0.45;
-    var darkPage = relLuma(pageBg) < 0.45;
     var accent = accentWanted;
     if (!accent || contrastRatio(accent, primary || surface) < 3) {
       accent = parseRgb(readableOn(primary || surface));
@@ -151,25 +168,114 @@
     return "#" + h(rgb.r) + h(rgb.g) + h(rgb.b);
   }
 
-  function applyTheme(c) {
+  function fontUrl(family) {
+    return encodeURIComponent(String(family || "").trim()).replace(/%20/g, "+");
+  }
+
+  function fontWeights(font) {
+    var weights = font && font.weights;
+    if (Array.isArray(weights) && weights.length) return weights.join(";");
+    return "400;600;700";
+  }
+
+  function addGoogleFont(font, slot) {
+    if (!font || font.type !== "google" || !font.family) return;
+    var link = document.getElementById("company-google-font-" + slot);
+    if (!link) {
+      link = document.createElement("link");
+      link.id = "company-google-font-" + slot;
+      link.rel = "stylesheet";
+      document.head.appendChild(link);
+    }
+    link.href =
+      "https://fonts.googleapis.com/css2?family=" +
+      fontUrl(font.family) +
+      ":wght@" +
+      fontWeights(font) +
+      "&display=" +
+      encodeURIComponent(font.display || "swap");
+  }
+
+  function addLocalFont(font, slot, base) {
+    if (!font || font.type !== "local" || !font.family || !font.src) return;
+    var style = document.getElementById("company-local-font-" + slot);
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "company-local-font-" + slot;
+      document.head.appendChild(style);
+    }
+    var sources = Array.isArray(font.src) ? font.src : [font.src];
+    var src = sources
+      .map(function (source) {
+        var url = typeof source === "string" ? source : source.url;
+        var format = typeof source === "string" ? "" : source.format;
+          var resolved = /^(https?:)?\/\//.test(url) || url.charAt(0) === "/" ? url : base + url;
+          return "url('" + resolved + "')" + (format ? " format('" + format + "')" : "");
+      })
+      .join(", ");
+    style.textContent =
+      "@font-face{" +
+      "font-family:'" + font.family.replace(/['"]/g, "") + "';" +
+      "src:" + src + ";" +
+      "font-weight:" + (font.weight || "400 800") + ";" +
+      "font-style:" + (font.style || "normal") + ";" +
+      "font-display:" + (font.display || "swap") +
+      "}";
+  }
+
+  function applyFonts(c, base) {
+    var fonts = c.fonts || {};
+    var body = fonts.body || fonts;
+    var heading = fonts.heading || body;
+    [body, heading].forEach(function (font, index) {
+      var slot = index === 0 ? "body" : "heading";
+      if (font.type === "google") addGoogleFont(font, slot);
+      if (font.type === "local") addLocalFont(font, slot, base);
+    });
+  }
+
+  function applyTheme(c, base) {
     var r = document.documentElement.style;
+    var darkMode = themePreference() !== "light";
+    var themeColors = darkMode
+      ? {
+          primary: c.primary,
+          primaryDark: c.primaryDark,
+          secondary: c.secondary,
+          accent: c.accent,
+          bg: c.secondary || "#0f172a",
+          surface: mixHex(c.secondary || "#0f172a", "#ffffff", 0.1),
+          text: "#f5f5f7",
+          muted: "#cbd5e1",
+        }
+      : c;
     r.setProperty("--c-primary", c.primary);
     r.setProperty("--c-primary-dark", c.primaryDark);
-    r.setProperty("--c-secondary", c.secondary);
-    r.setProperty("--c-accent", c.accent);
-    r.setProperty("--c-bg", c.bg);
-    r.setProperty("--c-surface", c.surface);
-    r.setProperty("--c-text", c.text);
-    r.setProperty("--c-muted", c.muted);
-    r.setProperty("--c-font", c.font);
-    r.setProperty("--c-heading", c.headingFont);
+    r.setProperty("--c-secondary", themeColors.secondary);
+    r.setProperty("--c-accent", themeColors.accent);
+    r.setProperty("--c-bg", themeColors.bg);
+    r.setProperty("--c-surface", themeColors.surface);
+    r.setProperty("--c-text", themeColors.text);
+    r.setProperty("--c-muted", themeColors.muted);
+    var fonts = c.fonts || {};
+    var bodyFont = fonts.body || c.font || '"Inter", system-ui, sans-serif';
+    var headingFont = fonts.heading || c.headingFont || bodyFont;
+    var bodyFamily = bodyFont.family
+      ? "'" + bodyFont.family.replace(/['"]/g, "") + "', system-ui, sans-serif"
+      : bodyFont;
+    var headingFamily = headingFont.family
+      ? "'" + headingFont.family.replace(/['"]/g, "") + "', system-ui, sans-serif"
+      : headingFont;
+    applyFonts(c, base);
+    r.setProperty("--c-font", bodyFamily);
+    r.setProperty("--c-heading", headingFamily);
     var meta = document.getElementById("theme-color-meta");
     if (meta) meta.setAttribute("content", c.primary);
     document.body.className = "layout-" + (c.layout || "classic");
     // Layout CSS may force a dark surface (noir / terminal / neon).
     // Re-read computed colors and fix any unreadable text pairs.
-    applyReadableTokens(document.body.style, c);
-    applyReadableTokens(r, c);
+    applyReadableTokens(document.body.style, themeColors, darkMode);
+    applyReadableTokens(r, themeColors, darkMode);
   }
 
   function monogram(name) {
@@ -183,10 +289,16 @@
 
   function topBar(c, resume, base) {
     var logoUrl = "https://logo.clearbit.com/" + c.domain + "?size=128";
+    var brandHref = "./?company=" + encodeURIComponent(c.slug);
+    if (window.I18n && window.I18n.getLang) {
+      brandHref += "&lang=" + encodeURIComponent(window.I18n.getLang());
+    }
     return (
       '<header class="cr-top">' +
       '<div class="cr-top-inner">' +
-      '<a class="cr-brand" href="./">' +
+      '<a class="cr-brand" href="' +
+      esc(brandHref) +
+      '">' +
       '<img class="cr-logo" src="' +
       esc(logoUrl) +
       '" alt="" width="36" height="36" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false" />' +
@@ -294,7 +406,8 @@
       return;
     }
 
-    applyTheme(c);
+    window.__COMPANY_SLUG = slug;
+    applyTheme(c, "../");
 
     document.title = resume.name + " — Resume";
     var desc = document.getElementById("meta-desc");
@@ -564,6 +677,8 @@
 
   function resolveSlug() {
     if (window.__COMPANY_SLUG) return window.__COMPANY_SLUG;
+    var querySlug = new URLSearchParams(location.search).get("company");
+    if (querySlug) return querySlug;
     var parts = location.pathname.replace(/\/+$/, "").split("/");
     return parts[parts.length - 1] || "";
   }
@@ -579,11 +694,19 @@
           lang: window.__LANG || new URLSearchParams(location.search).get("lang") || undefined,
         })
       : Promise.resolve();
+    var companyReady =
+      window.CompanyThemes && window.CompanyThemes.ready
+        ? window.CompanyThemes.ready
+        : Promise.resolve();
     var dataReady =
       window.ResumeContent && window.ResumeContent.ready
         ? window.ResumeContent.ready
         : Promise.resolve(window.RESUME_CONTENT);
-    Promise.all([i18nReady.catch(function () {}), dataReady.catch(function () {})]).then(start);
+    Promise.all([
+      i18nReady.catch(function () {}),
+      companyReady.catch(function () {}),
+      dataReady.catch(function () {}),
+    ]).then(start);
   }
 
   if (document.readyState === "loading") {

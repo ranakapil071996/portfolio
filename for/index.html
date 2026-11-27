@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRFZ938B98"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-WRFZ938B98");
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Company resumes — Kapil Rana</title>
@@ -27,6 +35,7 @@
     </p>
     <div class="hub-grid" id="hub-grid"></div>
   </div>
+  <script>window.__COMPANY_DATA_BASE = "../";</script>
   <script src="../js/i18n.js"></script>
   <script src="../js/companies-data.js"></script>
   <script>
@@ -37,19 +46,23 @@
       list.sort(function (a, b) { return a.name.localeCompare(b.name); });
       grid.innerHTML = list.map(function (c) {
         return (
-          '<a class="hub-card" href="../' + c.slug + '/" style="--card-color:' + c.primary + '">' +
+          '<a class="hub-card" href="../company/?company=' + encodeURIComponent(c.slug) + '" style="--card-color:' + c.primary + '">' +
           '<div class="hub-swatch"></div>' +
           "<strong>" + c.name + "</strong>" +
           "<span>" + c.industry + "</span>" +
-          '<span class="hub-path">/' + c.slug + "/</span>" +
+          '<span class="hub-path">/company/?company=' + c.slug + "</span>" +
           "</a>"
         );
       }).join("");
       }
-      if (window.I18n) {
-        var q = new URLSearchParams(location.search).get("lang");
-        window.I18n.init({ base: "../", lang: q || undefined }).then(run).catch(run);
-      } else run();
+      var themesReady = window.CompanyThemes
+        ? window.CompanyThemes.ready
+        : Promise.resolve();
+      var q = new URLSearchParams(location.search).get("lang");
+      var i18nReady = window.I18n
+        ? window.I18n.init({ base: "../", lang: q || undefined })
+        : Promise.resolve();
+      Promise.all([themesReady.catch(function () {}), i18nReady.catch(function () {})]).then(run);
     })();
   </script>
 </body>

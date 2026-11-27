@@ -515,9 +515,12 @@ html.story-playing .cr-switch {
   html.story-playing .cr-switch-fab {
     align-self: flex-end;
   }
+  body:has(#cr-switch.is-open) .story-fab-wrap {
+    bottom: 18rem;
+  }
 }
-body:has(#cr-switch.is-on) .story-fab-wrap {
-  bottom: 5.6rem;
+body:has(#cr-switch.is-open) .story-fab-wrap {
+  bottom: 15rem;
 }
 .cr-actions .story-nav-btn {
   display: inline-flex;
