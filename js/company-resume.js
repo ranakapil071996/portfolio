@@ -315,6 +315,7 @@
       '">' +
       esc(ui("portfolio", "Portfolio")) +
       "</a>" +
+      '<button type="button" class="cr-btn" id="cr-theme-toggle" aria-pressed="false">Light mode</button>' +
       '<a class="cr-btn" href="' +
       base +
       'assets/Kapil_Rana_Resume.pdf" download>' +
@@ -456,6 +457,27 @@
 
     var printBtn = document.getElementById("print-btn");
     if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+    var themeBtn = document.getElementById("cr-theme-toggle");
+    if (themeBtn) {
+      function syncThemeButton() {
+        var isLight = themePreference() === "light";
+        var label = isLight
+          ? (window.I18n ? window.I18n.t("nav.themeDark") : "Switch to dark mode")
+          : (window.I18n ? window.I18n.t("nav.themeLight") : "Switch to light mode");
+        themeBtn.textContent = label;
+        themeBtn.setAttribute("aria-label", label);
+        themeBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
+      }
+      syncThemeButton();
+      themeBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem("theme", themePreference() === "light" ? "dark" : "light");
+        } catch (e) {}
+        applyTheme(c, base);
+        syncThemeButton();
+      });
+    }
 
     if (window.I18n && window.I18n.apply) window.I18n.apply();
     if (window.ResumeRender && window.ResumeRender.bindAll) {

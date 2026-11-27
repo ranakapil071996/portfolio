@@ -277,6 +277,30 @@
     );
   }
 
+  function contactForm() {
+    return (
+      '<form class="contact-form glass reveal" id="contact-form" action="https://formspree.io/f/mrpqddnq" method="post" novalidate>' +
+      '<div class="contact-form-head"><h3 data-i18n="contact.formTitle">' +
+      esc(tx("contact.formTitle", "Send me a message")) +
+      '</h3><p data-i18n="contact.formIntro">' +
+      esc(tx("contact.formIntro", "For hiring, collaboration, or recruiter inquiries.")) +
+      "</p></div>" +
+      '<div class="contact-form-fields">' +
+      '<label><span data-i18n="contact.formName">Name</span><input type="text" name="name" autocomplete="name" maxlength="100" required /></label>' +
+      '<label><span data-i18n="contact.formEmail">Email</span><input type="email" name="email" autocomplete="email" maxlength="254" required /></label>' +
+      '<label><span data-i18n="contact.formCompany">Company <em data-i18n="contact.formOptional">(optional)</em></span><input type="text" name="company" autocomplete="organization" maxlength="120" /></label>' +
+      '<label class="contact-form-message"><span data-i18n="contact.formMessage">Message</span><textarea name="message" rows="6" maxlength="3000" required></textarea></label>' +
+      "</div>" +
+      '<input type="hidden" name="_subject" value="New message from Kapil Rana portfolio" />' +
+      '<input type="hidden" name="_format" value="plain" />' +
+      '<input type="hidden" name="form_started_at" value="" />' +
+      '<label class="contact-honeypot" aria-hidden="true">Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>' +
+      '<div class="contact-form-actions"><button class="btn btn-primary" type="submit" data-i18n="contact.formSend">Send message</button><span class="contact-form-status" role="status" aria-live="polite" hidden></span></div>' +
+      '<p class="contact-form-note" data-i18n="contact.formNote">Your message is sent securely and used only to reply to you.</p>' +
+      "</form>"
+    );
+  }
+
   function fillHero(resume) {
     var name = document.querySelector(".hero h1 .gradient-text");
     if (name) name.textContent = resume.name;
@@ -326,6 +350,10 @@
     var edu = document.getElementById("edu-card");
     if (edu) edu.innerHTML = educationCard(resume);
     setHtml("contact-grid", contactGrid(resume, opts.base || ""));
+    var contact = document.getElementById("contact-grid");
+    if (contact && !document.getElementById("contact-form")) {
+      contact.insertAdjacentHTML("afterend", contactForm());
+    }
     var loc = document.getElementById("contact-location");
     if (loc) {
       loc.textContent = tx("contact.location", resume.locationLine || resume.location);
@@ -422,7 +450,9 @@
       '</span></p></div>' +
       '<div class="contact-grid" id="contact-grid">' +
       contactGrid(resume, opts.base || "") +
-      '</div><p class="location reveal">📍 <span id="contact-location" data-i18n="contact.location">' +
+      "</div>" +
+      contactForm() +
+      '<p class="location reveal">📍 <span id="contact-location" data-i18n="contact.location">' +
       esc(tx("contact.location", resume.locationLine || resume.location)) +
       "</span></p></div></section>"
     );
