@@ -565,6 +565,11 @@
           "a": "No. It only estimates tax on a given amount. Use it to check invoices — it is not a substitute for GST filing software or a tax advisor."
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

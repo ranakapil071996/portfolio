@@ -560,6 +560,11 @@
           "a": "Nein. Er schätzt nur den Steuerbetrag — kein Ersatz für Filing-Software."
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

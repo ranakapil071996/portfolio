@@ -560,6 +560,11 @@
           "a": "No. Solo estima el impuesto; no sustituye un software de filing."
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

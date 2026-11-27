@@ -2,7 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.kapilrana.in/en/</loc>
+    <loc>https://www.kapilrana.in/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
@@ -12,12 +13,27 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
+  </url>
+  <url>
+    <loc>https://www.kapilrana.in/en/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kapilrana.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
   <url>
     <loc>https://www.kapilrana.in/de/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
@@ -25,12 +41,13 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
   <url>
     <loc>https://www.kapilrana.in/fr/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
@@ -38,12 +55,13 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
   <url>
     <loc>https://www.kapilrana.in/es/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
@@ -51,12 +69,13 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
   <url>
     <loc>https://www.kapilrana.in/ja/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
@@ -64,12 +83,13 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
   <url>
     <loc>https://www.kapilrana.in/ar/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
@@ -77,12 +97,13 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
   <url>
     <loc>https://www.kapilrana.in/hi/</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kapilrana.in/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kapilrana.in/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.kapilrana.in/fr/"/>
@@ -90,14 +111,31 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.kapilrana.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.kapilrana.in/ar/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.kapilrana.in/hi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kapilrana.in/"/>
   </url>
-  <url><loc>https://www.kapilrana.in/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.kapilrana.in/tools/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.kapilrana.in/tools/emi-calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kapilrana.in/tools/sip-calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kapilrana.in/tools/gst-calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kapilrana.in/for/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.kapilrana.in/company/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.kapilrana.in/assets/Kapil_Rana_Resume.pdf</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <url><loc>https://www.kapilrana.in/tools/</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.kapilrana.in/tools/emi-calculator/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kapilrana.in/tools/sip-calculator/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kapilrana.in/tools/gst-calculator/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kapilrana.in/for/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <url><loc>https://www.kapilrana.in/company/?company=wolt</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=bolt</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=zalando</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=delivery-hero</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=aviv</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=flink</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=home24</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=otto</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=xxxlutz</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=amazon</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=langdock</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=hometogo</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=trade-republic</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=contentful</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=revolut</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=taxfix</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=wise</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kapilrana.in/company/?company=n8n</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
 </urlset>

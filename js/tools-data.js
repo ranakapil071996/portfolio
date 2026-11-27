@@ -2,6 +2,15 @@
  * Tool catalog — add a category + slug here, then a matching /tools/{slug}/ page.
  */
 window.TOOLS = {
+  external: [
+    {
+      id: "billing",
+      url: "https://billing-software-web-kappa.vercel.app/",
+      navKey: "tools.billing.nav",
+      titleKey: "tools.billing.title",
+      blurbKey: "tools.billing.card",
+    },
+  ],
   categories: [
     {
       id: "finance",

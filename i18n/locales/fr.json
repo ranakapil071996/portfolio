@@ -560,6 +560,11 @@
           "a": "Non. Il estime seulement la taxe — pas un logiciel de filing."
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

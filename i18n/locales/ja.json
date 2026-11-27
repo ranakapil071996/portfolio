@@ -560,6 +560,11 @@
           "a": "いいえ。税額の概算のみで、申告ソフトの代わりにはなりません。"
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

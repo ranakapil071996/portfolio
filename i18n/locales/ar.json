@@ -560,6 +560,11 @@
           "a": "لا. تقدّر الضريبة فقط وليست بديلاً عن برامج التقديم."
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

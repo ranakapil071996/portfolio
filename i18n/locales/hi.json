@@ -560,6 +560,11 @@
           "a": "नहीं। यह केवल दी गई राशि पर टैक्स का अनुमान है — GST फाइलिंग सॉफ़्टवेयर या कर सलाहकार का विकल्प नहीं।"
         }
       }
+    },
+    "billing": {
+      "nav": "Billing Software",
+      "title": "Billing Software",
+      "card": "Open the billing software for invoicing, inventory, GST, and business operations."
     }
   }
 }

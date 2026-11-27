@@ -50,4 +50,17 @@
       }
     });
   }
+
+  (window.TOOLS && window.TOOLS.external || []).forEach(function (tool) {
+    if (!tool.url || panel.querySelector('[data-tool="' + tool.id + '"]')) return;
+    var link = document.createElement("a");
+    link.href = tool.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("data-tool", tool.id);
+    link.setAttribute("data-i18n", tool.navKey);
+    link.textContent = tool.id === "billing" ? "Billing Software" : tool.id;
+    var allTools = panel.querySelector('[data-tool="hub"]');
+    panel.insertBefore(link, allTools || null);
+  });
 })();
