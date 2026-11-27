@@ -36,7 +36,7 @@ python3 -m http.server 8080
 
 ## Analytics & Search Console
 
-Google Analytics 4 is installed on every HTML entry point with Measurement ID `G-WRFZ938B98`.
+Google Analytics 4 is installed on every HTML entry point with Measurement ID `G-98Z5XVMCB2`.
 
 After deployment:
 
